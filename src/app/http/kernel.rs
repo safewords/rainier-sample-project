@@ -33,7 +33,7 @@ use rainier_framework::auth::Authenticate;
 use rainier_framework::config::Config;
 use rainier_framework::groups;
 use rainier_framework::metrics::{Metrics, RecordMetrics};
-use rainier_framework::telemetry::Trace;
+use rainier_framework::request_tagging::Trace;
 
 use rainier_framework::middleware::{
     AddHeaders, ConvertEmptyStringsToNull, HandleCors, MiddlewareRegistry, MiddlewareStack,
