@@ -10,6 +10,10 @@ its trunk is `main`. History before this file is in `git log`.
 
 ### Changed
 
+- Rainier is at the latest `main`, and every other dependency is at its latest
+  compatible version (Vite 8.4 among them). `Cargo.lock` no longer carries
+  the yanked `pin-project-lite` 0.2.17 and `sha2` 0.11.1. No layout or code
+  change.
 - Rainier is at `8652142`, the latest `main`. The layout is otherwise
   unchanged: the framework's new MCP, event-bus, public-file streaming and
   database-guard work is additive.
