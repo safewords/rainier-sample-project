@@ -10,6 +10,10 @@ its trunk is `main`. History before this file is in `git log`.
 
 ### Changed
 
+- Rainier is at `d093918`. The framework's TLS (HTTP client, SMTP, Kafka and
+  database connections) uses rustls's aws-lc-rs provider instead of the
+  deprecated ring one, and a race in Lookout's recording is fixed. No layout
+  or code change.
 - Rainier is at the latest `main`, and every other dependency is at its latest
   compatible version (Vite 8.4 among them). `Cargo.lock` no longer carries
   the yanked `pin-project-lite` 0.2.17 and `sha2` 0.11.1. No layout or code
