@@ -422,11 +422,11 @@ fn oauth(
                             .into(),
                     );
                 }
-                AccessTokenSigner::generate(2048)?
+                AccessTokenSigner::generate(3072)?
             }
             None => return Err(Error::internal(
                 "the oauth-server feature is on and OAUTH_PRIVATE_KEY is empty: production needs \
-                 a stable signing key — `openssl genrsa 2048`",
+                 a stable signing key — `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072`",
             )),
         }
         .issued_by(services.app_url.clone());

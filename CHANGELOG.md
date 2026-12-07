@@ -10,6 +10,7 @@ its trunk is `main`. History before this file is in `git log`.
 
 ### Changed
 
+- An OAuth signing key generated because `OAUTH_PRIVATE_KEY` is empty is 3072-bit RSA. Production's error names `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072`. Tokens stay RS256.
 - Rainier is at `d093918`. The framework's TLS (HTTP client, SMTP, Kafka and
   database connections) uses rustls's aws-lc-rs provider instead of the
   deprecated ring one, and a race in Lookout's recording is fixed. No layout
