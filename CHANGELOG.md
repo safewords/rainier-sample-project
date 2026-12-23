@@ -8,6 +8,13 @@ its trunk is `main`. History before this file is in `git log`.
 
 ## [Unreleased]
 
+### Fixed
+
+- A post search finds what was typed. A `%` or `_` in `?search=` was a
+  wildcard, so `50%` also matched "500"; both are now ordinary characters.
+  The repository uses `col("title").contains(term)`, which escapes the term;
+  `where_like` takes a pattern and escapes nothing.
+
 ### Changed
 
 - An OAuth signing key generated because `OAUTH_PRIVATE_KEY` is empty is 3072-bit RSA. Production's error names `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072`. Tokens stay RS256.
