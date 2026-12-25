@@ -17,7 +17,7 @@ use chrono::Utc;
 use std::ops::Deref;
 use std::sync::Arc;
 
-use rainier_framework::database::Subquery;
+use rainier_framework::database::{expression::col, Subquery};
 use rainier_framework::events::Dispatcher;
 use rainier_framework::prelude::*;
 
@@ -69,7 +69,7 @@ impl PostRepository {
             // `when` keeps the optional filter declarative, instead of
             // branching around two nearly identical queries.
             .when(term.is_some(), |criteria| {
-                criteria.where_like("title", format!("%{}%", term.unwrap_or_default()))
+                criteria.where_expr(col("title").contains(term.unwrap_or_default()))
             })
             .when(tag_id.is_some(), |criteria| {
                 criteria.where_exists(

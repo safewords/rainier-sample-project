@@ -1296,6 +1296,26 @@ async fn filtering_by_tag_returns_only_the_tagged_posts_and_counts_them_once() {
 }
 
 #[tokio::test]
+async fn a_percent_or_an_underscore_in_a_title_search_is_searched_for_literally() {
+    let app = App::boot().await;
+    let author =
+        register_user(app.container(), "Ada", "ada@example.com", "correct-horse").await.unwrap();
+    let posts = app.posts();
+    for title in ["Save 50% today", "Save 500 today", "The a_b case", "The axb case"] {
+        let post = posts.create_unique(Post::draft(title, "body", author.id)).await.unwrap();
+        posts.publish(post.id).await.unwrap();
+    }
+
+    for (search, title) in [("50%25", "Save 50% today"), ("a_b", "The a_b case")] {
+        let found = app.json(app.get(&format!("/api/posts?search={search}"))).await;
+        assert_eq!(found["total"], 1, "{search}: {found}");
+        assert_eq!(found["data"][0]["post"]["title"], title);
+    }
+
+    assert_eq!(app.json(app.get("/api/posts?search=save")).await["total"], 2);
+}
+
+#[tokio::test]
 async fn the_tag_cloud_counts_only_posts_a_reader_could_reach() {
     // A `GROUP BY` over a table keyed on two columns — reachable only because
     // the pivot is an entity and `aggregate_rows` is `Entity`-bound. The
