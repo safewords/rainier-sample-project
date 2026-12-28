@@ -118,11 +118,14 @@ RUN if [ -n "$ADDINS" ]; then printf '\nRAINIER_ADDINS=%s\n' "$ADDINS" >> .env.b
 # application rather than three hundred dependencies — without a fake
 # `main.rs` that can be shipped by fingerprint accident. The binary is copied
 # out because a cache mount is not part of the layer.
+#
+# Thin LTO is set here and not in Cargo.toml, so only the image that ships pays
+# for it: no cargo build outside this Dockerfile does link-time optimisation.
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/usr/local/cargo/git \
     --mount=type=cache,target=/build/target \
     FEATURES="$(cat .features)" \
- && cargo build --release --locked --no-default-features \
+ && CARGO_PROFILE_RELEASE_LTO=thin cargo build --release --locked --no-default-features \
         ${FEATURES:+--features "$FEATURES"} \
  && strip target/release/app \
  && cp target/release/app /usr/local/bin/app
