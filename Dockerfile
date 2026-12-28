@@ -18,11 +18,10 @@
 # --- build -------------------------------------------------------------------
 
 # Pinned, so an image built today and one built in six months are the same
-# image. 1.100.0 is the release the org's builds use, and `rust-version` in
-# Cargo.toml says the same. A toolchain older than that cannot build this
+# image. `rust-version` in Cargo.toml is the same minor release. A toolchain older than that cannot build this
 # application, and one below the framework's own MSRV fails earlier still, at
 # the `cargo install cargo-rainier` below: a hard floor, not an advisory one.
-FROM rust:1.100.0-alpine3.24 AS builder
+FROM rust:1.100.1-alpine3.25 AS builder
 
 # Alpine, so the build is Rust's musl toolchain and the binary is a static
 # executable: nothing in the runtime stage below has to match a libc.
@@ -135,7 +134,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 # The Vite build, in its own stage so the Rust cache and the npm cache never
 # invalidate each other. What comes out is `public/build` — content-hashed
 # files plus the manifest the `@vite` directive resolves entries against.
-FROM node:22-alpine3.24 AS assets
+FROM node:26-alpine3.25 AS assets
 
 WORKDIR /build
 
@@ -151,7 +150,7 @@ RUN npm run build
 # needs only the CA bundle an outbound HTTPS call verifies against; Alpine
 # adds a shell on top, which is worth its few megabytes the first time
 # something is wrong in production. Distroless would mean no shell.
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 
 RUN apk add --no-cache ca-certificates
 
