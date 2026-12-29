@@ -31,7 +31,7 @@ pub struct Services {
 
     /// A GitHub OAuth app: `(client id, client secret)`.
     pub github: Option<(String, String)>,
-    /// An OpenID Connect issuer: `(name, issuer URL, client id, client secret)`.
+    /// An `OpenID` Connect issuer: `(name, issuer URL, client id, client secret)`.
     pub oidc: Option<(String, String, String, String)>,
 
     /// Stripe's secret key, `sk_…`.
@@ -83,6 +83,7 @@ impl Services {
     /// The services for `mode`: the environment's when running; under test,
     /// a fixed origin and a test webhook, and never "production" — a test
     /// suite should not refuse to boot over a key it was never meant to have.
+    #[must_use]
     pub fn for_mode(mode: crate::bootstrap::Mode, env: &Env) -> Self {
         let mut services = Self::from_env(env);
         if mode == crate::bootstrap::Mode::Testing {
@@ -100,6 +101,7 @@ impl Services {
     }
 
     /// Read them from the environment.
+    #[must_use]
     pub fn from_env(env: &Env) -> Self {
         let app_url = env.string("APP_URL", "http://localhost:8000");
 
@@ -144,12 +146,14 @@ impl Services {
     }
 
     /// Whether `email` belongs to an administrator.
+    #[must_use]
     pub fn is_admin(&self, email: &str) -> bool {
         let email = email.trim().to_lowercase();
         self.admin_emails.contains(&email)
     }
 
     /// The host passkeys are bound to — `APP_URL` without its scheme or port.
+    #[must_use]
     pub fn host(&self) -> String {
         let without_scheme =
             self.app_url.split_once("://").map_or(&*self.app_url, |(_, rest)| rest);

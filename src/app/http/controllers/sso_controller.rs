@@ -14,7 +14,7 @@ use crate::app::providers::AddIns;
 
 /// `GET /auth/{provider}/redirect` — off to the provider.
 ///
-/// Stores `state`, the PKCE verifier and (for OpenID Connect) a nonce in the
+/// Stores `state`, the PKCE verifier and (for `OpenID` Connect) a nonce in the
 /// session first, which is why this route is inside the session middleware.
 pub async fn redirect(request: Req) -> Result<Response> {
     let addins = resolve::<AddIns>()?;

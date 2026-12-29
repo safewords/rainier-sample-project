@@ -43,7 +43,7 @@ impl ServiceProvider for AppServiceProvider {
     fn register(&self, app: &Application) -> Result<()> {
         self.hashing(app);
         self.authentication(app);
-        self.mail(app)?;
+        self.mail(app);
         self.broadcasting(app);
         self.notifications(app);
         // No `self.queue(app)`. See the note at the bottom of this file.
@@ -159,7 +159,7 @@ impl AppServiceProvider {
         });
     }
 
-    fn mail(&self, app: &Application) -> Result<()> {
+    fn mail(&self, app: &Application) {
         // In testing the memory transport is *also* bound on its own, so a
         // test can resolve it and assert on what was sent — the mailer only
         // exposes it as `dyn Transport`.
@@ -191,7 +191,6 @@ impl AppServiceProvider {
 
             Ok(mailer.with_events(container.resolve::<Dispatcher>()?))
         });
-        Ok(())
     }
 
     fn broadcasting(&self, app: &Application) {

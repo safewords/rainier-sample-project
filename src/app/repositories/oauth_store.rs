@@ -33,6 +33,7 @@ pub struct DatabaseOAuthStore {
 
 impl DatabaseOAuthStore {
     /// A store over `database`.
+    #[must_use]
     pub fn new(database: Database) -> Self {
         Self {
             clients: EntityRepository::new(database.clone()),

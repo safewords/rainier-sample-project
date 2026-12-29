@@ -15,6 +15,7 @@ use crate::app::models::User;
 /// writing it. That is the honest inverse, and also why rolling this back in
 /// production destroys data: the operation is destructive, not the
 /// implementation of it.
+#[must_use]
 pub fn migration() -> Step {
     Step::create_table::<User>("0001_create_users")
 }

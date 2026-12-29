@@ -72,6 +72,7 @@ pub mod m0018_create_oauth_auth_codes;
 /// `posts` has a foreign key into `users`; and backwards, because a rollback
 /// undoes a batch in reverse and would otherwise drop `users` while `posts`
 /// still points at it.
+#[must_use]
 pub fn all() -> Migrator {
     Migrator::new()
         .add(m0001_create_users::migration())

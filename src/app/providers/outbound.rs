@@ -30,6 +30,7 @@ pub struct CaptchaFake(pub Arc<FakeTransport>);
 
 impl Outbound {
     /// The transport for `mode`.
+    #[must_use]
     pub fn for_mode(mode: Mode) -> Self {
         match mode {
             Mode::Running => Self {
@@ -46,6 +47,6 @@ impl Outbound {
 
 impl std::fmt::Debug for Outbound {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Outbound").field("transport", &self.http.name()).finish()
+        f.debug_struct("Outbound").field("transport", &self.http.name()).finish_non_exhaustive()
     }
 }

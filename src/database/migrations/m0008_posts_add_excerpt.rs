@@ -12,6 +12,7 @@ use rainier_framework::database::Step;
 /// Note `nullable()`. A `NOT NULL` column added to a table that already holds
 /// rows has no value for them, and every engine refuses it — so a new column
 /// is either nullable or carries a `default()`.
+#[must_use]
 pub fn migration() -> Step {
     Step::table("0008_posts_add_excerpt", "posts", |table| {
         table.string_len("excerpt", 500).nullable();

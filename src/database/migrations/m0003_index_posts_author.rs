@@ -11,6 +11,7 @@ use rainier_framework::database::Step;
 /// The `down` is derived: an index that was created is an index that gets
 /// dropped, and `DROP INDEX name` on SQLite and Postgres is
 /// `DROP INDEX name ON table` on MySQL. Also not yours.
+#[must_use]
 pub fn migration() -> Step {
     Step::table("0003_index_posts_author", "posts", |table| {
         table.index(["author_id"]);

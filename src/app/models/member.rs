@@ -41,6 +41,7 @@ pub struct Member {
 
 impl Member {
     /// A user nobody has verified or billed yet.
+    #[must_use]
     pub fn new(user: User) -> Self {
         Self { user, email_verified_at: None, stripe_customer_id: None }
     }

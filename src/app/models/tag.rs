@@ -38,6 +38,7 @@ impl Tag {
     /// The same pivot, read the other way round. Declaring both sides is not
     /// duplication: which is the "near" side decides what you can look up by,
     /// and an application usually needs both.
+    #[must_use]
     pub fn posts() -> BelongsToMany<Tag, crate::app::models::Post> {
         BelongsToMany::new("post_tag")
     }

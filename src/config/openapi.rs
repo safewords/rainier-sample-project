@@ -7,7 +7,7 @@ use crate::config::keys::{
     OPENAPI_ENABLED, OPENAPI_PATH, OPENAPI_SERVER, OPENAPI_TITLE, OPENAPI_VERSION,
 };
 
-/// OpenAPI settings, read by `bootstrap.rs`.
+/// `OpenAPI` settings, read by `bootstrap.rs`.
 pub fn configure(config: &Config, env: &Env) -> Result<()> {
     // Off in production by default. The document is a map of your API — every
     // route, every field, every constraint — which is exactly what you want

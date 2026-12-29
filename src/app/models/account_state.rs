@@ -104,7 +104,7 @@ pub struct SocialAccount {
     #[orm(index, references = "users(id)", on_delete = "cascade")]
     pub user_id: u64,
 
-    /// `github`, or the name an OpenID Connect issuer was declared under.
+    /// `github`, or the name an `OpenID` Connect issuer was declared under.
     pub provider: String,
 
     /// The provider's id for them — never their email, which can change hands.

@@ -10,6 +10,7 @@ use crate::app::models::OAuthRefreshToken;
 /// in — the same reasoning as the queue's tables in [`all`](super::all): an
 /// empty table costs nothing, and a feature that needed a migration to turn
 /// on would make enabling it a deploy with a schema change.
+#[must_use]
 pub fn migration() -> Step {
     Step::create_table::<OAuthRefreshToken>("0017_create_oauth_refresh_tokens")
 }

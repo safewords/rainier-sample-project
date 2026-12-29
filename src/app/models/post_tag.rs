@@ -50,6 +50,7 @@ pub struct PostTag {
 
 impl PostTag {
     /// A link between a post and a tag.
+    #[must_use]
     pub fn link(post_id: u64, tag_id: u64) -> Self {
         Self { post_id, tag_id }
     }

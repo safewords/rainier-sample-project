@@ -42,6 +42,7 @@ use crate::app::models::Post;
 /// nothing reports it. Deriving the schema from the model is right while the
 /// model is the newest thing in the repository, and stops being right the moment
 /// somebody else's database has run `0002`.
+#[must_use]
 pub fn migration() -> Step {
     Step::create_table::<Post>("0002_create_posts")
 }

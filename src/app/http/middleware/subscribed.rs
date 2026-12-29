@@ -25,6 +25,7 @@ pub struct EnsureSubscribed {
 
 impl EnsureSubscribed {
     /// Resolved when the router compiles, like every guard here.
+    #[must_use]
     pub fn resolved() -> MiddlewareStack {
         MiddlewareStack::new().resolved(|addins: Arc<AddIns>| Self { addins })
     }

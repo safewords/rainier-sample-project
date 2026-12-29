@@ -124,7 +124,7 @@ pub fn configure(config: &Config, env: &Env) -> Result<()> {
         // minutes by design; under the interactive connection's claim it would
         // be reclaimed while still running and executed twice, concurrently,
         // with nothing reporting it.
-        .with("bulk", DatabaseConnection::new().reservation(Duration::from_secs(20 * 60)));
+        .with("bulk", DatabaseConnection::new().reservation(Duration::from_mins(20)));
 
     // A managed queue, declared only when one is named. An `SqsConnection` with
     // an empty URL is not a connection that fails later — it is one that posts
@@ -136,7 +136,7 @@ pub fn configure(config: &Config, env: &Env) -> Result<()> {
             // SQS's spelling of the same reservation the two above declare, and
             // the same trap: below the worker's job timeout the message becomes
             // visible again while the first worker is still running it.
-            .visibility_timeout(Duration::from_secs(5 * 60))
+            .visibility_timeout(Duration::from_mins(5))
             // Long polling. At zero a worker on an empty queue makes a *billed*
             // request every time round its loop, which is a bill rather than a
             // bug, but it is a bill nobody chose.
@@ -247,7 +247,7 @@ mod tests {
             connections.get("bulk").expect("declared").reservation_period().expect("declared");
 
         assert!(bulk > interactive, "bulk {bulk:?} should outlast interactive {interactive:?}");
-        assert!(bulk >= Duration::from_secs(15 * 60), "{bulk:?}");
+        assert!(bulk >= Duration::from_mins(15), "{bulk:?}");
     }
 
     #[test]

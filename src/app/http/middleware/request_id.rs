@@ -22,6 +22,7 @@ pub struct RequestIdMiddleware {
 
 impl RequestIdMiddleware {
     /// A fresh generator.
+    #[must_use]
     pub fn new() -> Self {
         Self::default()
     }
@@ -40,8 +41,7 @@ impl Middleware for RequestIdMiddleware {
         let id = request
             .header("x-request-id")
             .filter(|incoming| is_safe(incoming))
-            .map(str::to_string)
-            .unwrap_or_else(|| self.next_id());
+            .map_or_else(|| self.next_id(), str::to_string);
 
         request.extensions_mut().insert(RequestId(id.clone()));
         next.run(request).await.with_header("x-request-id", &id)
