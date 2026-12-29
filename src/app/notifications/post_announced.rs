@@ -64,7 +64,7 @@ impl Notification<Community> for PostAnnounced {
                     DiscordEmbed::new()
                         .title(self.post.title.clone())
                         .url(self.url.clone())
-                        .color(0x2E7D32),
+                        .color(0x2E_7D32),
                 )
                 .into_data(),
         )

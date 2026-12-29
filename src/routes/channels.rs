@@ -34,6 +34,7 @@ use crate::app::models::User;
 use crate::app::repositories::PostRepository;
 
 /// Declare this application's channels.
+#[must_use]
 pub fn channels() -> ChannelRegistry<User> {
     let mut channels = ChannelRegistry::new();
 

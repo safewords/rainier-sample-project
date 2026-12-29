@@ -7,7 +7,7 @@
 //! `local` — one directory on this machine — is the default here, and its
 //! limitation is worth knowing before deploying: it survives a restart and not
 //! a redeploy, and two instances each have their own. `s3` (and everything
-//! that speaks its API — Cloudflare R2, MinIO, Backblaze) is the shared
+//! that speaks its API — Cloudflare R2, `MinIO`, Backblaze) is the shared
 //! answer, behind the `s3` cargo feature.
 //!
 //! # Why a disk is a section rather than a driver plus some settings

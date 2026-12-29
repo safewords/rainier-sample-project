@@ -45,7 +45,7 @@ struct Browser {
 impl Browser {
     async fn boot() -> Self {
         let app = {
-            let _booting = BOOTING.lock().unwrap_or_else(|e| e.into_inner());
+            let _booting = BOOTING.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             boot(Mode::Testing).await.expect("the application should boot")
         };
         let kernel = app.resolve::<Kernel>().expect("a kernel");

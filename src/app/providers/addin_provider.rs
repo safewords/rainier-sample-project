@@ -334,13 +334,14 @@ fn billing(
 
     let (secret, webhook_secret) = match mode {
         Mode::Testing => ("sk_test_sample".to_string(), Some(TEST_WEBHOOK_SECRET.to_string())),
-        Mode::Running => match &services.stripe_secret {
-            Some(secret) => (secret.clone(), services.stripe_webhook_secret.clone()),
-            None => {
+        Mode::Running => {
+            if let Some(secret) = &services.stripe_secret {
+                (secret.clone(), services.stripe_webhook_secret.clone())
+            } else {
                 notices.push("STRIPE_SECRET is empty: the billing routes answer 404".into());
                 return None;
             }
-        },
+        }
     };
 
     let subscriptions =

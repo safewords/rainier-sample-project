@@ -18,6 +18,7 @@ use rainier_framework::database::Step;
 /// - an **index on `tag_id`** — `foreign_id` adds one to each side, which
 ///   matters because the pivot is read from both directions and a composite
 ///   primary key only helps the direction that leads with `post_id`.
+#[must_use]
 pub fn migration() -> Step {
     Step::create("0007_create_post_tag", "post_tag", |table| {
         table.foreign_id("post_id").constrained_on("posts").cascade_on_delete();

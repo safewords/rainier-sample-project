@@ -16,6 +16,7 @@ impl PostPolicy {
     ///
     /// Cheap to construct, so controllers call it per request. Move it into a
     /// container singleton if a policy ever grows expensive to build.
+    #[must_use]
     pub fn gate() -> Gate<User> {
         Gate::new()
             // Runs before every ability: one place for "an admin may do

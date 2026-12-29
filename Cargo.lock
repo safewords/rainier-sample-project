@@ -3207,7 +3207,7 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 [[package]]
 name = "rainier-accounts"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "rainier-auth",
@@ -3234,7 +3234,7 @@ dependencies = [
 [[package]]
 name = "rainier-auth"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "rainier-cache",
@@ -3256,7 +3256,7 @@ dependencies = [
 [[package]]
 name = "rainier-billing"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3278,7 +3278,7 @@ dependencies = [
 [[package]]
 name = "rainier-broadcast"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "futures-util",
@@ -3296,7 +3296,7 @@ dependencies = [
 [[package]]
 name = "rainier-cache"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3313,7 +3313,7 @@ dependencies = [
 [[package]]
 name = "rainier-compat"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "aes",
  "async-trait",
@@ -3340,7 +3340,7 @@ dependencies = [
 [[package]]
 name = "rainier-config"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "rainier-support",
  "serde",
@@ -3350,7 +3350,7 @@ dependencies = [
 [[package]]
 name = "rainier-console"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "futures-util",
@@ -3364,7 +3364,7 @@ dependencies = [
 [[package]]
 name = "rainier-container"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "rainier-events",
  "rainier-support",
@@ -3375,7 +3375,7 @@ dependencies = [
 [[package]]
 name = "rainier-crypt"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -3404,7 +3404,7 @@ dependencies = [
 [[package]]
 name = "rainier-database"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -3422,7 +3422,7 @@ dependencies = [
 [[package]]
 name = "rainier-debug"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "rainier-events",
  "rainier-http",
@@ -3435,7 +3435,7 @@ dependencies = [
 [[package]]
 name = "rainier-drivers"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "anyhow",
  "aws-config",
@@ -3460,7 +3460,7 @@ dependencies = [
 [[package]]
 name = "rainier-events"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "arc-swap",
  "crossbeam-queue",
@@ -3475,7 +3475,7 @@ dependencies = [
 [[package]]
 name = "rainier-filesystem"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "bytes",
@@ -3494,7 +3494,7 @@ dependencies = [
 [[package]]
 name = "rainier-framework"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "bytes",
@@ -3549,7 +3549,7 @@ dependencies = [
 [[package]]
 name = "rainier-http"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "bytes",
  "chrono",
@@ -3566,7 +3566,7 @@ dependencies = [
 [[package]]
 name = "rainier-http-client"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "rainier-events",
  "rainier-request-tagging",
@@ -3582,7 +3582,7 @@ dependencies = [
 [[package]]
 name = "rainier-lookout"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -3614,7 +3614,7 @@ dependencies = [
 [[package]]
 name = "rainier-lookout-link"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "aes-gcm",
  "base64 0.23.1",
@@ -3629,7 +3629,7 @@ dependencies = [
 [[package]]
 name = "rainier-mail"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "aws-config",
  "aws-sdk-sesv2",
@@ -3651,7 +3651,7 @@ dependencies = [
 [[package]]
 name = "rainier-metrics"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "rainier-http",
@@ -3662,7 +3662,7 @@ dependencies = [
 [[package]]
 name = "rainier-mfa"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "base64 0.23.1",
  "ed25519-dalek",
@@ -3681,7 +3681,7 @@ dependencies = [
 [[package]]
 name = "rainier-middleware"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "flate2",
@@ -3698,7 +3698,7 @@ dependencies = [
 [[package]]
 name = "rainier-notify"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "rainier-events",
  "rainier-http-client",
@@ -3711,7 +3711,7 @@ dependencies = [
 [[package]]
 name = "rainier-oauth-server"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -3734,7 +3734,7 @@ dependencies = [
 [[package]]
 name = "rainier-openapi"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "rainier-events",
  "rainier-http",
@@ -3748,7 +3748,7 @@ dependencies = [
 [[package]]
 name = "rainier-orm"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -3762,7 +3762,7 @@ dependencies = [
 [[package]]
 name = "rainier-orm-macros"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3772,7 +3772,7 @@ dependencies = [
 [[package]]
 name = "rainier-otel"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "opentelemetry",
  "opentelemetry-otlp",
@@ -3788,7 +3788,7 @@ dependencies = [
 [[package]]
 name = "rainier-queue"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3811,7 +3811,7 @@ dependencies = [
 [[package]]
 name = "rainier-request-tagging"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "rainier-events",
@@ -3824,7 +3824,7 @@ dependencies = [
 [[package]]
 name = "rainier-routing"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "percent-encoding",
@@ -3839,7 +3839,7 @@ dependencies = [
 [[package]]
 name = "rainier-scheduler"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "chrono",
  "rainier-cache",
@@ -3852,7 +3852,7 @@ dependencies = [
 [[package]]
 name = "rainier-server"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "bytes",
  "futures-util",
@@ -3876,7 +3876,7 @@ dependencies = [
 [[package]]
 name = "rainier-session"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3897,7 +3897,7 @@ dependencies = [
 [[package]]
 name = "rainier-sso"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -3915,12 +3915,13 @@ dependencies = [
  "sha2 0.11.3",
  "subtle",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
 name = "rainier-support"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "anyhow",
  "serde",
@@ -3932,7 +3933,7 @@ dependencies = [
 [[package]]
 name = "rainier-validation"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3945,7 +3946,7 @@ dependencies = [
 [[package]]
 name = "rainier-view"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "rainier-events",
  "rainier-support",
@@ -3956,7 +3957,7 @@ dependencies = [
 [[package]]
 name = "rainier-websocket"
 version = "2.0.0"
-source = "git+https://github.com/safewords/rainier-framework.git?rev=ad7cdf22a1ce6110034226ee59d28c8491837430#ad7cdf22a1ce6110034226ee59d28c8491837430"
+source = "git+https://github.com/safewords/rainier-framework.git?rev=9a48cceb0bf57377e71b9a04dede73a99919a3c4#9a48cceb0bf57377e71b9a04dede73a99919a3c4"
 dependencies = [
  "async-trait",
  "rainier-events",

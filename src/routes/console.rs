@@ -15,6 +15,7 @@ use crate::app::console::commands::SeedCommand;
 /// `rainier_framework::console` supplies the built-ins — `serve`, `route:list`,
 /// `migrate`, `queue:work`, `schedule:run` — and your own are registered on
 /// top.
+#[must_use]
 pub fn commands() -> Console {
     let console = rainier_framework::console("app").register(SeedCommand);
 
@@ -57,7 +58,7 @@ pub fn schedule(schedule: &mut Schedule) {
             })
         })
         .hourly()
-        .without_overlapping(Duration::from_secs(1800));
+        .without_overlapping(Duration::from_mins(30));
 
     // Jobs held by a worker that died are invisible until something releases
     // them. Every five minutes means a crash costs minutes rather than hours.

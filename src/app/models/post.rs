@@ -99,6 +99,7 @@ impl Post {
     /// let authors = Post::author().load(&posts, &*users).await?;   // one query
     /// let name = &authors.one(&post).unwrap().name;
     /// ```
+    #[must_use]
     pub fn author() -> BelongsTo<Post, User> {
         BelongsTo::new().foreign_key("author_id")
     }
@@ -107,6 +108,7 @@ impl Post {
     ///
     /// Through `post_tag(post_id, tag_id)`, which is the conventional name and
     /// so needs no column configuration.
+    #[must_use]
     pub fn tags() -> BelongsToMany<Post, Tag> {
         BelongsToMany::new("post_tag")
     }
@@ -127,6 +129,7 @@ impl Post {
     }
 
     /// Whether `user_id` wrote this post.
+    #[must_use]
     pub fn belongs_to(&self, user_id: u64) -> bool {
         self.author_id == user_id
     }

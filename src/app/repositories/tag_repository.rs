@@ -25,6 +25,7 @@ pub struct TagRepository {
 
 impl TagRepository {
     /// A repository over `db`.
+    #[must_use]
     pub fn new(db: Database) -> Self {
         Self {
             inner: EntityRepository::<Tag>::new(db.clone()),

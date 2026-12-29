@@ -50,7 +50,7 @@ impl App {
     async fn boot() -> Self {
         let app = {
             // Held across the boot only — see the module docs.
-            let _booting = BOOTING.lock().unwrap_or_else(|e| e.into_inner());
+            let _booting = BOOTING.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             boot(Mode::Testing).await.expect("the application should boot")
         };
 

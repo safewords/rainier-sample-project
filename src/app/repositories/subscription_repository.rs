@@ -16,6 +16,7 @@ pub struct SubscriptionRepository {
 
 impl SubscriptionRepository {
     /// A repository over `db`.
+    #[must_use]
     pub fn new(db: Database) -> Self {
         Self { inner: EntityRepository::new(db) }
     }

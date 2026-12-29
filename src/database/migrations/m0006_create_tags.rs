@@ -10,6 +10,7 @@ use crate::app::models::Tag;
 /// `#[derive(Entity)]`, so the schema cannot drift from the struct: adding a
 /// field to the model and forgetting the migration is a compile-time-visible
 /// mismatch rather than a runtime "no such column".
+#[must_use]
 pub fn migration() -> Step {
     Step::create_table::<Tag>("0006_create_tags")
 }

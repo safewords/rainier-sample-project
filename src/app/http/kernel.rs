@@ -109,6 +109,7 @@ pub fn register(registry: &MiddlewareRegistry, trace: Option<Trace>) {
 /// Extends the framework's `web` rather than restating it. A PHP group
 /// map's `['web' => [...]]` *replaces* the list, which is how a
 /// deploy quietly loses `StartSession` while adding one thing.
+#[must_use]
 pub fn web() -> MiddlewareStack {
     groups::web()
 }
@@ -130,6 +131,7 @@ pub fn web() -> MiddlewareStack {
 /// its own encrypted `XSRF-TOKEN` cookie is accepted too — see
 /// [`register_compat`].
 #[cfg(feature = "accounts")]
+#[must_use]
 pub fn browser(services: &crate::config::services::Services) -> MiddlewareStack {
     use rainier_framework::session::csrf::VerifyCsrfToken;
 
@@ -154,12 +156,14 @@ pub fn browser(services: &crate::config::services::Services) -> MiddlewareStack 
 /// hands back the account view the add-ins work with. Resolved for the same
 /// reason [`auth`] is — the manager is bound after routes are declared.
 #[cfg(feature = "accounts")]
+#[must_use]
 pub fn web_auth() -> MiddlewareStack {
     Authenticate::<crate::app::models::Member>::resolved_with_guard("web")
 }
 
 /// The PHP application's key, when one is configured.
 #[cfg(feature = "compat-php")]
+#[must_use]
 pub fn php_keys(
     services: &crate::config::services::Services,
 ) -> Option<rainier_framework::crypt::KeyRing> {
@@ -206,6 +210,7 @@ pub fn register_compat(
 /// CORS is **not** here, and used to be. It is global now, because a preflight
 /// matches no route and a group's middleware only runs for a route that
 /// matched — see [`register`].
+#[must_use]
 pub fn api(metrics: Option<Arc<Metrics>>) -> MiddlewareStack {
     let stack = MiddlewareStack::new();
 
@@ -265,6 +270,7 @@ fn cors(settings: &Config) -> HandleCors {
 ///
 /// A group built from another group — the composition a PHP group map spells by
 /// listing `'api'` inside another array, except this one is checked.
+#[must_use]
 pub fn api_authenticated(metrics: Option<Arc<Metrics>>) -> MiddlewareStack {
     api(metrics).with_stack(auth("api"))
 }
@@ -277,16 +283,19 @@ pub fn api_authenticated(metrics: Option<Arc<Metrics>>) -> MiddlewareStack {
 ///
 /// Note the `User` in the type. `"auth"` could never say which user model it
 /// authenticates; this cannot avoid saying it.
+#[must_use]
 pub fn auth(guard: &str) -> MiddlewareStack {
     Authenticate::<User>::resolved_with_guard(guard)
 }
 
 /// A stricter limiter for endpoints that create things.
+#[must_use]
 pub fn throttle_writes(per_minute: u32) -> MiddlewareStack {
     MiddlewareStack::new().with(ThrottleRequests::per_minute(per_minute))
 }
 
 /// Security headers on their own, for a route outside `web`.
+#[must_use]
 pub fn secure_headers() -> MiddlewareStack {
     MiddlewareStack::new().with(AddHeaders::security_defaults())
 }

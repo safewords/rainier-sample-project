@@ -13,6 +13,7 @@ pub struct UserRepository {
 
 impl UserRepository {
     /// A repository over `db`.
+    #[must_use]
     pub fn new(db: Database) -> Self {
         Self { inner: EntityRepository::<User>::new(db) }
     }

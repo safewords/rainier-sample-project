@@ -55,7 +55,7 @@ pub async fn visits(request: Req) -> Result<Response> {
     // shows this and the one after does not — the redirect-then-show-a-message
     // pattern, with nothing to clean up.
     let previous = session.string("greeting");
-    session.flash("greeting", format!("Seen you {} time(s) before.", visits))?;
+    session.flash("greeting", format!("Seen you {visits} time(s) before."))?;
 
     Ok(Response::json(&serde_json::json!({
         "visits": visits,

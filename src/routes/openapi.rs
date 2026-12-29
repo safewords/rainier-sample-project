@@ -1,4 +1,4 @@
-//! The OpenAPI document — what the router cannot know on its own.
+//! The `OpenAPI` document — what the router cannot know on its own.
 //!
 //! Half of the document is generated: every path, every method, the path
 //! parameters, and a `401` on anything behind the guard. That half is read
@@ -25,6 +25,7 @@ use crate::app::http::requests::{ListNotificationsRequest, ListPostsRequest, Sto
 ///
 /// The title, the version and the server URL come from `config/openapi.rs` —
 /// they are deployment facts, not code.
+#[must_use]
 pub fn document() -> OpenApi {
     OpenApi::new("Rainier Sample API", "1.0.0")
         .description("The API the starter application serves.")

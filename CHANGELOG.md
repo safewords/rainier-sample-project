@@ -17,6 +17,8 @@ its trunk is `main`. History before this file is in `git log`.
 
 ### Changed
 
+- Rainier is at `9a48cce`, from `ad7cdf2`: a cached read survives its cache being down, a shutdown waits for the requests still being answered, a database, cache or queue password is hidden in every connection error, and TLS runs on aws-lc-rs.
+- Every crate is held to `clippy::pedantic`; the lints that do not apply are allowed in `Cargo.toml`, each with its reason. No change in behaviour.
 - An OAuth signing key generated because `OAUTH_PRIVATE_KEY` is empty is 3072-bit RSA. Production's error names `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072`. Tokens stay RS256.
 - Rainier is at `d093918`. The framework's TLS (HTTP client, SMTP, Kafka and
   database connections) uses rustls's aws-lc-rs provider instead of the

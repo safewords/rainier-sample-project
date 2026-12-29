@@ -85,6 +85,7 @@ impl User {
     ///
     /// One call for the whole slice, which is what makes N+1 unrepresentable:
     /// there is no per-user load to put in a loop.
+    #[must_use]
     pub fn posts() -> HasMany<User, crate::app::models::Post> {
         HasMany::new().foreign_key("author_id")
     }

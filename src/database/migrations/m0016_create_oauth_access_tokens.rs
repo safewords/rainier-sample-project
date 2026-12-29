@@ -10,6 +10,7 @@ use crate::app::models::OAuthAccessToken;
 /// in — the same reasoning as the queue's tables in [`all`](super::all): an
 /// empty table costs nothing, and a feature that needed a migration to turn
 /// on would make enabling it a deploy with a schema change.
+#[must_use]
 pub fn migration() -> Step {
     Step::create_table::<OAuthAccessToken>("0016_create_oauth_access_tokens")
 }

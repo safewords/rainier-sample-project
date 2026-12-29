@@ -21,6 +21,7 @@ use rainier_framework::database::Step;
 ///
 /// `migrate` prints it too, at the moment it applies — so the constraint is
 /// known at deploy time rather than discovered at rollback time.
+#[must_use]
 pub fn migration() -> Step {
     Step::raw_irreversible(
         "0005_normalise_emails",
