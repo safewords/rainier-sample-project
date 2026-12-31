@@ -3,7 +3,7 @@
 > **Status:** STABLE
 > **Owners (code):** `resources/views/`, `resources/js/app.js`, `resources/css/app.css`, `vite.config.js`, `package.json`, `public/`, `src/bootstrap.rs:219-234`
 > **Related docs:** [docker-and-ci.md](docker-and-ci.md) (the `assets` stage); framework: [views], [vite]
-> **Last verified against code:** 2026-11-06 @ `fd84ed4`
+> **Last verified against code:** 2026-12-30 @ `c630194`
 
 [views]: https://github.com/safewords/rainier-framework/blob/main/docs/views.md
 [vite]: https://github.com/safewords/rainier-framework/blob/main/docs/vite.md
@@ -27,8 +27,9 @@ optional: `cargo run` works before `npm` has ever been run.
 | View | `layouts.app` | `@yield('title')`, `@yield('content')`, `@vite([...css, ...js])`, inline fallback styles | `resources/views/layouts/app.view.html` |
 | View | `mail.welcome`, `mail.post_live` | rendered by the mailables | `resources/views/mail/` |
 | View | `posts.show` | **no route renders it** | `resources/views/posts/show.view.html` |
-| npm | `npm run dev` | Vite dev server; the inline `rainier` plugin writes the dev URL to `public/hot` and removes it on exit or signal | `vite.config.js:22-52` |
-| npm | `npm run build` | `public/build` plus `manifest.json`, entries `resources/css/app.css` and `resources/js/app.js` | `vite.config.js:54-70` |
+| npm | `npm run dev` | Vite dev server; the inline `rainier` plugin writes the dev URL to `public/hot` and removes it on exit or signal | `vite.config.js:22-54` |
+| npm | `npm run build` | `public/build` plus `manifest.json`, entries `resources/css/app.css` and `resources/js/app.js` | `vite.config.js:56-72` |
+| npm | `npm test` | the frontend's tests, with Node's own runner; fails below 100 % coverage of `resources/js` and `vite.config.js` | `tests/frontend.test.js` |
 | Static | `public/**` | served without a route; no traversal, no dotfiles, and a declared route takes precedence | `tests/feature.rs:1333-1390` |
 
 ### Flow
@@ -44,17 +45,17 @@ without its stylesheet instead of failing.
 ### Configuration
 
 None. Vite 8 (`package.json`), which needs Node 20.19 or 22.12 and later.
-CI uses Node 22 (`ci.yml:131-135`) and so does the image (`Dockerfile:135`).
+CI uses Node 26 (`ci.yml:130-134`) and so does the image (`Dockerfile:137`).
 
 ### Edge cases & gotchas
 
 - **CI has to build the assets before `cargo test`**, because
   `the_built_frontend_is_served_from_public` requests
   `/build/manifest.json` (`ci.yml:124-135`).
-- **The README is stale.** It describes an `asset_controller` serving
-  `/build/{path*}` (`README.md:303`). That controller was deleted when the
-  framework started serving `public/` (`routes/web.rs:16-24`).
-- **Different Node versions** in CI and the image (20 against 22).
+- **The styles are in two places on purpose.** The layout has a copy of
+  `app.css` for when Vite has not run. `npm test` fails when they differ.
+- **There is no Storybook.** One page and one line of script would be less than
+  the setup. An app that grows components should add one.
 
 ## History & references
 

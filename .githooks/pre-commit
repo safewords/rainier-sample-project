@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Pre-commit gate: `cargo fmt --check` and `cargo clippy -D warnings`. It
-# checks and refuses the commit; it does not rewrite the tree.
+# Pre-commit gate: `cargo fmt --check` and `cargo clippy -D warnings`, and for
+# the frontend `npm test` and `npm run build`. It checks and refuses the
+# commit; it does not rewrite the tree.
 #
 # For the services this is the ONLY place the two run. Their CI builds and
 # tests inside the shared toolchain image, which carries neither rustfmt nor
@@ -25,6 +26,19 @@ fi
 step() { echo; echo "${BOLD}${BLUE}==> $*${RESET}"; }
 ok()   { echo "${GREEN}✓${RESET} $*"; }
 die()  { echo "${RED}✗${RESET} $*" >&2; exit 1; }
+
+# The frontend's gate, beside the Rust one: its tests, every line covered, and
+# the build. It runs for a frontend change whether or not anything below does.
+if [[ -n "$(git diff --cached --name-only --diff-filter=ACMDR -- resources/ package.json package-lock.json vite.config.js tests/frontend.test.js)" ]]; then
+	command -v npm >/dev/null 2>&1 || die "missing required command: npm"
+	[[ -d node_modules/vite ]] || die "dependencies are missing: run npm ci, then commit again"
+	step "npm test"
+	npm test --silent
+	ok "the frontend's tests pass, every line covered"
+	step "npm run build"
+	npm run build --silent
+	ok "the frontend builds"
+fi
 
 files=()
 diff_out="$(git diff --cached --name-only --diff-filter=ACM -- '*.rs' 'Cargo.toml' 'Cargo.lock' 'rustfmt.toml')"

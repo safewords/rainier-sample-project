@@ -301,12 +301,17 @@ run and the page arrives unstyled rather than down — the layout keeps a small
 inline fallback so it stays presentable.
 
 The pieces, each small enough to read: `vite.config.js` (the entries, the
-manifest, and a ~20-line inline plugin that maintains `public/hot`),
-`asset_controller` (serves `public/build` under `/build/{path*}`,
-traversal-safe, `immutable`-cached — Rainier is the web server, so the built
-files need a route), and the Dockerfile's `assets` stage (the image compiles
-its own bundle; nothing built locally leaks in). The framework side is
-documented in the framework's `docs/vite.md`.
+manifest, and a ~20-line inline plugin that maintains `public/hot`), and the
+Dockerfile's `assets` stage (the image compiles
+its own bundle; nothing built locally leaks in). The built files need no
+route: the framework serves `public/`. Its side is documented in the
+framework's `docs/vite.md`.
+
+`npm test` runs the frontend's tests with Node's own test runner, so there is
+nothing more to install. They check the script, the layout, the link colour and
+`vite.config.js`, and fail below 100 % coverage. There is no Storybook: with one
+page and one line of script it would be more setup than frontend. Add one when
+the pages grow components.
 
 ## Sizing the binary
 
@@ -467,7 +472,8 @@ moving changes this build with no commit here to trigger it.
 
 The fmt and clippy gates also run as a committed pre-commit hook. It refuses
 the commit on `cargo fmt --all --check` or `cargo clippy --all-targets -- -D warnings`,
-which is the check job. In a devenv checkout, `make rust-hooks` points git at
+which is the check job, and on `npm test` or `npm run build` when the commit
+changes the frontend. In a devenv checkout, `make rust-hooks` points git at
 it. A standalone clone: `git config core.hooksPath .githooks`. Bypass once
 with `--no-verify`.
 

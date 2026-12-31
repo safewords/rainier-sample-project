@@ -10,6 +10,13 @@ its trunk is `main`. History before this file is in `git log`.
 
 ### Fixed
 
+- Links can be read: `#007a3d` on white is 5.4 to 1, where `#0b5` was 2.6. A
+  long word in a post no longer makes a phone scroll sideways. Both are in
+  `app.css` and in the layout's inline copy.
+- `npm run dev` on an IPv6 address writes one a browser can open to
+  `public/hot`: `http://[2001:db8::7]:5173`.
+- The README no longer describes an asset controller that is gone; the
+  framework serves `public/`.
 - A post search finds what was typed. A `%` or `_` in `?search=` was a
   wildcard, so `50%` also matched "500"; both are now ordinary characters.
   The repository uses `col("title").contains(term)`, which escapes the term;
@@ -17,6 +24,7 @@ its trunk is `main`. History before this file is in `git log`.
 
 ### Changed
 
+- Vite is at 8.4.6.
 - Rainier is at `9a48cce`, from `ad7cdf2`: a cached read survives its cache being down, a shutdown waits for the requests still being answered, a database, cache or queue password is hidden in every connection error, and TLS runs on aws-lc-rs.
 - Every crate is held to `clippy::pedantic`; the lints that do not apply are allowed in `Cargo.toml`, each with its reason. No change in behaviour.
 - An OAuth signing key generated because `OAUTH_PRIVATE_KEY` is empty is 3072-bit RSA. Production's error names `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072`. Tokens stay RS256.
@@ -34,6 +42,9 @@ its trunk is `main`. History before this file is in `git log`.
 
 ### Added
 
+- `npm test`: the frontend's tests, with Node's own runner and 100 % coverage.
+  The pre-commit hook runs them and the build when a commit changes the
+  frontend. The Rust gate is as it was.
 - An unused dependency fails the build: `[lints.cargo] unused_dependencies = "deny"`
   in `Cargo.toml`. Cargo 1.100 only warns by default, and clippy's
   `-D warnings` does not see it.

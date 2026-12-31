@@ -34,7 +34,7 @@ flowchart LR
 | Stage | Details | Source |
 |---|---|---|
 | builder | `rust:1.100.0-alpine3.24` (musl), mold linker; `mimalloc` is the global allocator on musl (`src/main.rs`), since musl's own serialises threads; installs `cargo-rainier` at the framework rev read from `Cargo.lock`; `ARG ENV_FILE=.env.build` (required, so a missing file fails the build); `ARG ADDINS` appends `RAINIER_ADDINS`; stripped static binary | `Dockerfile:25-128` |
-| assets | `node:22-alpine3.24`, `npm ci`, `npm run build` | `Dockerfile:135-143` |
+| assets | `node:26-alpine3.25`, `npm ci`, `npm run build` | `Dockerfile:135-143` |
 | runtime | `alpine:3.24`, `ca-certificates` only; copies `app`, `resources/`, `public/build`; creates `storage/{logs,mail,app}` and `/data`; `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8000`, `APP_ENV=production`; `EXPOSE 8000` | `Dockerfile:151-194` |
 | healthcheck | `app route:list` every 30 s | `Dockerfile:190-191` |
 
@@ -58,8 +58,9 @@ Matrix entries (`ci.yml:85-94`): `default`, `redis`, `redis-cluster`,
 `system-deps` installs `build-essential cmake pkg-config zstd` on the bare ARC
 runner, and skips the install when they are already present. The pre-commit
 hook (enabled with `core.hooksPath=.githooks`) runs the same fmt and clippy
-gate. It skips commits that touch no `.rs`, `Cargo.*` or `rustfmt.toml` file
-(`.githooks/pre-commit:1-30`).
+gate for commits that touch a `.rs`, `Cargo.*` or `rustfmt.toml` file, and
+`npm test` and `npm run build` for commits that touch the frontend
+(`.githooks/pre-commit`).
 
 ### Configuration
 
