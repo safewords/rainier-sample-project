@@ -15,7 +15,8 @@ const rules = (source) => source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g
 /** How far two colours are apart, as WCAG counts it. Text needs 4.5. */
 function contrast(a, b) {
   const luminance = (hex) => {
-    const [red, green, blue] = hex.match(/[0-9a-f]{2}/gi).map((part) => {
+    const full = hex.length === 4 ? hex.replace(/[0-9a-f]/gi, "$&$&") : hex;
+    const [red, green, blue] = full.match(/[0-9a-f]{2}/gi).map((part) => {
       const value = parseInt(part, 16) / 255;
       return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
     });
@@ -36,6 +37,7 @@ test("the page looks the same before Vite has run", () => {
 });
 
 test("a link can be read on white", () => {
+  assert.equal(contrast("#fff", "#000000").toFixed(1), "21.0");
   const [, colour] = css.match(/\ba \{\s*color: (#[0-9a-f]+);/);
   assert.ok(contrast(colour, "#ffffff") >= 4.5, `${colour} is ${contrast(colour, "#ffffff").toFixed(2)} to 1`);
 });
