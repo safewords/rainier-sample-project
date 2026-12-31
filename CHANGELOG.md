@@ -15,6 +15,8 @@ its trunk is `main`. History before this file is in `git log`.
   `app.css` and in the layout's inline copy.
 - `npm run dev` on an IPv6 address writes one a browser can open to
   `public/hot`: `http://[2001:db8::7]:5173`.
+- `npm run build` no longer copies everything in `public/` into
+  `public/build` a second time.
 - The README no longer describes an asset controller that is gone; the
   framework serves `public/`.
 - A post search finds what was typed. A `%` or `_` in `?search=` was a

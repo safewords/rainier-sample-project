@@ -84,3 +84,8 @@ test("a server that only handles requests writes nothing", async () => {
   const { default: config } = await import("../vite.config.js");
   assert.doesNotThrow(() => config.plugins[0].configureServer({ httpServer: null }));
 });
+
+test("the build does not copy public/ into public/build", async () => {
+  const { default: config } = await import("../vite.config.js");
+  assert.equal(config.publicDir, false);
+});

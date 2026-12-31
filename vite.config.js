@@ -55,6 +55,9 @@ function rainier() {
 
 export default defineConfig({
   plugins: [rainier()],
+  // The framework serves `public/` itself. Without this the build copies all
+  // of it into `public/build` as well.
+  publicDir: false,
   build: {
     // Where the framework's resolver and the `/build/{path*}` route look.
     outDir: "public/build",

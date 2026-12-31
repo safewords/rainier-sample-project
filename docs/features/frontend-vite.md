@@ -28,7 +28,7 @@ optional: `cargo run` works before `npm` has ever been run.
 | View | `mail.welcome`, `mail.post_live` | rendered by the mailables | `resources/views/mail/` |
 | View | `posts.show` | **no route renders it** | `resources/views/posts/show.view.html` |
 | npm | `npm run dev` | Vite dev server; the inline `rainier` plugin writes the dev URL to `public/hot` and removes it on exit or signal | `vite.config.js:22-54` |
-| npm | `npm run build` | `public/build` plus `manifest.json`, entries `resources/css/app.css` and `resources/js/app.js` | `vite.config.js:56-72` |
+| npm | `npm run build` | `public/build` plus `manifest.json`, entries `resources/css/app.css` and `resources/js/app.js` | `vite.config.js:56-75` |
 | npm | `npm test` | the frontend's tests, with Node's own runner; fails below 100 % coverage of `resources/js` and `vite.config.js` | `tests/frontend.test.js` |
 | Static | `public/**` | served without a route; no traversal, no dotfiles, and a declared route takes precedence | `tests/feature.rs:1333-1390` |
 
