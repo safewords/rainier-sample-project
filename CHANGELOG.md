@@ -28,6 +28,7 @@ its trunk is `main`. History before this file is in `git log`.
 ### Changed
 
 - Vite is at 8.4.6.
+- Rainier is at `6da685d`, from `9a48cce`: a request still on its way when somebody signs in no longer puts the old session cookie back, which signed them out again at once. The session cookie is now sent when it changes, and otherwise only now and then to renew it, not on every answer. A connection to Valkey whose server disappears without closing it is also noticed within about half a minute, and opened again.
 - Rainier is at `9a48cce`, from `ad7cdf2`: a cached read survives its cache being down, a shutdown waits for the requests still being answered, a database, cache or queue password is hidden in every connection error, and TLS runs on aws-lc-rs.
 - Every crate is held to `clippy::pedantic`; the lints that do not apply are allowed in `Cargo.toml`, each with its reason. No change in behaviour.
 - An OAuth signing key generated because `OAUTH_PRIVATE_KEY` is empty is 3072-bit RSA. Production's error names `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072`. Tokens stay RS256.
