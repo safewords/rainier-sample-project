@@ -9,6 +9,7 @@ body {
     margin: 4rem auto;
     padding: 0 1rem;
     line-height: 1.6;
+    overflow-wrap: break-word;
 }
 
 article {
@@ -18,5 +19,5 @@ article {
 }
 
 a {
-    color: #0b5;
+    color: #007a3d;
 }
