@@ -31,7 +31,9 @@ function rainier() {
         const host =
           !address.address || ["::", "0.0.0.0", "::1", "127.0.0.1"].includes(address.address)
             ? "localhost"
-            : address.address;
+            : address.family === "IPv6"
+              ? `[${address.address}]`
+              : address.address;
         writeFileSync(hotFile, `${protocol}://${host}:${address.port}`);
       });
 
