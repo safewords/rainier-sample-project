@@ -325,7 +325,9 @@ impl EventServiceProvider {
             let Some(webhook) = app.resolve::<Services>()?.discord_webhook.clone() else {
                 return Ok(());
             };
-            let url = format!("{}/posts/{}", app.resolve::<Services>()?.app_url, event.post.slug);
+            // The named route, as in `PostLiveMail`: a path written out here is
+            // a dead link the day the route moves.
+            let url = Url::instance().absolute("api.posts.show", &[("post", &event.post.slug)])?;
 
             // A receipt, not an error: a Discord outage is recorded on it and
             // logged, and the publish it is reacting to has already happened.

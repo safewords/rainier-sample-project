@@ -703,6 +703,12 @@ mod discord {
             .json()
             .unwrap();
         assert_eq!(body["embeds"][0]["title"], "Hello, Discord");
+
+        // The link goes to the post, not to a page there is none of.
+        let link = body["embeds"][0]["url"].as_str().expect("the title is a link");
+        let path = link.find("/api/").map(|at| &link[at..]).expect("a link to the API");
+        assert_eq!(path, "/api/posts/hello-discord");
+        browser.get(path).await.assert_ok();
         assert_eq!(body["allowed_mentions"]["parse"], json!([]));
     }
 }

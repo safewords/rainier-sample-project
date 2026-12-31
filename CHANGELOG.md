@@ -10,6 +10,7 @@ its trunk is `main`. History before this file is in `git log`.
 
 ### Fixed
 
+- The Discord announcement links to the post. Its link was a 404.
 - Links can be read: `#007a3d` on white is 5.4 to 1, where `#0b5` was 2.6. A
   long word in a post no longer makes a phone scroll sideways. Both are in
   `app.css` and in the layout's inline copy.
